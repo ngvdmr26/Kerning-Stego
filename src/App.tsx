@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingGlow } from './components/FloatingGlow';
@@ -6,10 +6,11 @@ import { HomePage } from './pages/HomePage';
 import { ToolPage } from './pages/ToolPage';
 import { DocsPage } from './pages/DocsPage';
 import { FaqPage } from './pages/FaqPage';
+import { AproshPage } from './pages/AproshPage';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, Lock, BookOpen, HelpCircle } from 'lucide-react';
+import { Home, Lock, BookOpen, HelpCircle, ScanSearch } from 'lucide-react';
 
-const TABS = ['home', 'tool', 'docs', 'faq'];
+const TABS = ['home', 'tool', 'aprosh', 'docs', 'faq'];
 
 const getInitialTab = (): string => {
   const hash = window.location.hash.replace('#/', '').replace('#', '');
@@ -37,6 +38,7 @@ export const App: React.FC = () => {
   const bottomNavItems = [
     { id: 'home', label: 'Главная', icon: Home },
     { id: 'tool', label: 'Инструмент', icon: Lock },
+    { id: 'aprosh', label: 'Апрош', icon: ScanSearch },
     { id: 'docs', label: 'Доки', icon: BookOpen },
     { id: 'faq', label: 'FAQ', icon: HelpCircle },
   ];
@@ -70,6 +72,18 @@ export const App: React.FC = () => {
               transition={{ duration: 0.2 }}
             >
               <ToolPage />
+            </motion.div>
+          )}
+
+          {activeTab === 'aprosh' && (
+            <motion.div
+              key="aprosh"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+            >
+              <AproshPage />
             </motion.div>
           )}
 

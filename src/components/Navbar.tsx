@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -20,6 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
 
   const navItems = [
     { id: 'home', label: 'Главная' },
+    { id: 'aprosh', label: 'Апрош' },
     { id: 'tool', label: 'Инструмент' },
     { id: 'docs', label: 'Документация' },
     { id: 'faq', label: 'FAQ' },
