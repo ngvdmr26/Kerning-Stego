@@ -2,7 +2,8 @@
 import { ArrowRight, BookOpen, Binary, ShieldCheck, MessageSquareText } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { KerningDemo } from '../components/KerningDemo';
-import { SecretCard } from '../components/SecretCard';
+import { ScrollSecretCard } from '../components/ScrollSecretCard';
+import { SecretCard } from '../components/archive/SecretCard';
 
 interface HomePageProps {
   setActiveTab: (tab: string) => void;
@@ -43,6 +44,8 @@ const steps = [
     icon: ShieldCheck,
   },
 ];
+
+const CARD_MODE: 'scroll' | 'flip' = 'scroll';
 
 export const HomePage: React.FC<HomePageProps> = ({ setActiveTab }) => {
   return (
@@ -133,7 +136,7 @@ export const HomePage: React.FC<HomePageProps> = ({ setActiveTab }) => {
             animate="show"
             className="lg:col-span-5 relative flex items-center justify-center w-full"
           >
-            <SecretCard />
+            {CARD_MODE === 'scroll' ? <ScrollSecretCard /> : <SecretCard />}
           </motion.div>
         </div>
 

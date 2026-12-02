@@ -1,4 +1,4 @@
-# 🔏 Kerning Stego
+﻿# 🔏 Kerning Stego
 
 **Kerning Stego** — современное высокотехнологичное веб-приложение для скрытой передачи сообщений методом **Кёрнинга** (типографической стеганографии).
 
@@ -76,3 +76,24 @@ npm run build
 ## 📄 Лицензия
 
 MIT License © 2026 Kerning Stego
+---
+
+## ↩️ Откат карточки на главной
+
+Hero-карточка главной страницы переведена на скролл-сцену (`src/components/ScrollSecretCard.tsx`).
+Прежняя карточка с переворотом каждые 5,6 с не удалена — она лежит в `src/components/archive/SecretCard.tsx`.
+
+**Быстрая замена (без git):** в `src/pages/HomePage.tsx` поменяйте константу
+
+```ts
+const CARD_MODE: 'scroll' | 'flip' = 'scroll'; // → 'flip'
+```
+
+**Полный откат к состоянию до работ:** `git switch main && git branch -D backup/hero-card-before-scroll`
+не нужен — ветка `backup/hero-card-before-scroll` указывает на последнюю рабочую версию до этих правок:
+
+```bash
+git switch backup/hero-card-before-scroll   # посмотреть/проверить старую версию
+git checkout backup/hero-card-before-scroll -- src/pages/HomePage.tsx src/components/
+```
+
